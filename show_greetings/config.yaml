@@ -1,0 +1,30 @@
+name: Show Greetings
+version: "1.1.0"
+slug: show_greetings
+description: Let visitors book a personal greeting that scrolls on your Falcon Player (FPP) light show, from a booking page that stays up even when FPP is off.
+url: https://github.com/curfew3749/ha-show-greetings
+arch:
+  - aarch64
+  - amd64
+  - armv7
+init: false
+startup: application
+boot: auto
+ingress: true
+ingress_port: 8900
+panel_icon: mdi:string-lights
+panel_title: Show Greetings
+ports:
+  8899/tcp: 8899
+  8900/tcp: 8900
+ports_description:
+  8899/tcp: Public booking page (the only port to publish to the internet)
+  8900/tcp: Admin page for approvals and settings (keep on your home network)
+options:
+  fpp_host: fpp.local
+  admin_url: ""
+  import_from_fpp_plugin: true
+schema:
+  fpp_host: str
+  admin_url: str?
+  import_from_fpp_plugin: bool

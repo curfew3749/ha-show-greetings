@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show Greetings – admin</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17212b;--dim:#5d6b78;--line:#dde3e9;--red:#c62832;--green:#1f8a55;--amber:#b7791f;--blue:#2563c9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1560px;margin:0 auto;padding:18px 20px 40px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:0 0 12px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:#e9eef3}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:start}
+.side section{margin:0}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.wide2{grid-column:span 2}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 12px 4px;margin:0;background:#fbfcfd}
+legend{font-size:14px;font-weight:700;padding:0 6px}
+.shead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.shead h2{margin:0}
+#rows-wrap{max-height:520px;overflow:auto}
+@media(max-width:1300px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.side{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.grid,.cols,.links{grid-template-columns:minmax(0,1fr)}.wide2{grid-column:auto}}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--dim);font-weight:600}
+.day{background:#f0f3f6;font-weight:700}
+.st{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px}
+.pending{background:#fff3d6;color:var(--amber)}.approved{background:#dff5e8;color:var(--green)}.denied,.cancelled{background:#fde3e5;color:var(--red)}
+button{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 11px;min-height:36px;cursor:pointer}
+button.ok{background:var(--green);border-color:var(--green);color:#fff}
+button.no{color:var(--red)}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+label{display:block;font-size:13px;font-weight:600;color:var(--dim);margin:0 0 3px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;background:#fff}
+input[type=checkbox]{width:auto;margin:0 8px 0 0;vertical-align:middle}
+.chk{display:flex;align-items:center;font-size:14px;color:var(--ink);font-weight:500;margin-bottom:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.muted{color:var(--dim);font-size:13px}
+.hint{color:var(--dim);font-size:12px;line-height:1.35;margin:-6px 0 10px}
+.empty{color:var(--dim);padding:14px 0}
+#qr{display:flex;justify-content:center;margin:10px 0}
+#qr img,#qr canvas{max-width:150px}
+.msg{font-size:13px;margin-left:8px}
+textarea{font:13px/1.45 ui-monospace,Menlo,Consolas,monospace!important;resize:vertical}
+.m{font-size:13px;color:var(--dim);display:block;max-width:46ch}
+.cat{font-size:11px;font-weight:700;color:var(--blue);text-transform:none}
+.stack td{padding:6px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack .day{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div><h1>Show Greetings</h1><div class="muted" id="status">Loading…</div></div>
+    <div><span class="pill" id="pend">0 waiting</span></div>
+  </div>
+  <div class="grid">
+    <section style="margin:0">
+      <div class="shead"><h2>Bookings</h2>
+        <label class="chk" style="margin:0"><input type="checkbox" id="past">Show past</label></div>
+      <div id="rows-wrap"><table class="stack"><thead><tr><th>Name and message</th><th>Time</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+    <div class="side">
+      <section>
+        <h2>Test on the display</h2>
+        <div class="two"><input id="tname" placeholder="Johnny" value="Johnny"><input id="tgift" placeholder="Gift idea (optional)"></div>
+        <select id="tphrase"></select>
+        <button class="pri" id="test">Show it now</button><span class="msg" id="tmsg"></span>
+        <h2 style="margin-top:14px">Add a booking yourself</h2>
+        <div class="two"><input id="aname" placeholder="Name"><input id="adt" type="datetime-local" step="300"></div>
+        <button id="add">Add (approved)</button><span class="msg" id="amsg"></span>
+      </section>
+      <section style="text-align:center">
+        <h2>Yard sign QR</h2>
+        <div id="qr" class="muted">Set the public booking address.</div>
+        <p class="muted" id="qrurl" style="margin:0;max-width:170px;overflow-wrap:anywhere"></p>
+      </section>
+    </div>
+  </div>
+
+  <section style="margin-top:16px">
+    <form id="sf">
+      <div class="shead"><h2>Settings</h2><div><span class="msg" id="smsg"></span> <button class="pri" type="submit">Save settings</button></div></div>
+      <div class="cols">
+        <fieldset>
+          <legend>General</legend>
+          <label class="chk"><input type="checkbox" name="accept_bookings">Accept new bookings</label>
+          <label class="chk"><input type="checkbox" name="display_enabled">Show booked names on the display</label>
+          <label class="chk"><input type="checkbox" name="approval_required">I approve each name first</label>
+          <label>Show name (on the booking page)</label><input name="show_title">
+          <label>What visitors should watch</label><input name="display_name" placeholder="the chimney">
+          <label>Overlay model</label><select name="model"></select>
+          <div class="two"><div><label>Max name length</label><input type="number" min="3" name="max_name_length"></div><div><label>Requests / visitor / hour</label><input type="number" min="1" name="per_ip_per_hour"></div></div>
+          <label>Extra blocked words (comma separated)</label><input name="extra_blocked_words">
+        </fieldset>
+        <fieldset>
+          <legend>Show schedule</legend>
+          <div class="two"><div><label>First show of the night starts at</label><input type="time" name="first_show"></div><div><label>Last show of the night starts at</label><input type="time" name="last_show"></div></div>
+          <div class="two"><div><label>Minutes between show starts</label><input type="number" min="1" name="show_every_minutes"><p class="hint">30 = a show every half hour</p></div><div><label>Length of each show (mm:ss)</label><input name="show_length" pattern="\d+:\d\d"><p class="hint">How long one show runs</p></div></div>
+          <label>When greetings play</label><select name="message_timing" id="timing"><option value="before_after">Just before and right after each show</option><option value="between">Anytime between shows</option><option value="during">During shows</option></select>
+          <div class="two" id="windows"><div><label>Minutes of greetings before the first show</label><input type="number" min="0" name="pre_show_minutes"></div><div><label>Minutes of greetings after the last show</label><input type="number" min="0" name="post_show_minutes"></div></div>
+          <div class="two"><div><label>Greetings per time slot</label><input type="number" min="1" name="max_per_slot"><p class="hint">How many families can book the same time</p></div><div><label>Times each greeting scrolls</label><input type="number" min="1" name="repeats_per_slot"><p class="hint">Within its slot</p></div></div>
+          <div class="two"><div id="slotlen"><label>Minutes between bookable times</label><input type="number" min="1" name="slot_minutes"><p class="hint">e.g. 3 = visitors pick 4:47, 4:50, 4:53…</p></div><div><label>Seconds a greeting needs</label><input type="number" min="0" name="slot_tail_seconds"><p class="hint">A time is offered only if this much time is left before the next show starts (or before the show ends, when greetings play during shows). Set it a bit longer than your longest message.</p></div></div>
+          <p class="hint" id="slotPreview" style="margin:2px 0 10px"></p>
+        </fieldset>
+        <fieldset>
+          <legend>Season and messages</legend>
+          <div class="two"><div><label>Season starts</label><input type="date" name="season_start"></div><div><label>Season ends</label><input type="date" name="season_end"></div></div>
+          <label>Book days ahead</label><input type="number" min="0" name="days_ahead">
+          <label>Announcement before every message</label><input name="prefix">
+          <label>Gift line (use {gift})</label><input name="gift_template">
+          <div class="two"><div><label>Closing line</label><input name="closing"></div><div><label>Max gift length</label><input type="number" min="5" name="max_gift_length"></div></div>
+          <label class="chk"><input type="checkbox" name="allow_gift">Ask visitors for a gift idea</label>
+          <label class="chk"><input type="checkbox" name="require_gift">Gift idea is required</label>
+        </fieldset>
+        <fieldset>
+          <legend>Display</legend>
+          <div class="two"><div><label>Font</label><select name="font"></select></div><div><label>Font size</label><input type="number" min="6" name="font_size"></div></div>
+          <div class="two"><div><label>Color</label><input type="color" name="color" style="height:38px;padding:3px"></div><div><label>Speed (px/sec)</label><input type="number" min="1" name="pixels_per_second"></div></div>
+          <label>Overlay mode</label><select name="overlay_state"><option value="1">Full override</option><option value="2">Transparent</option><option value="3">Transparent RGB</option></select>
+          <label class="chk"><input type="checkbox" name="all_caps">Show every message in ALL CAPS (no cut-off tails on g, j, p, q, y)</label>
+          <label class="chk"><input type="checkbox" name="antialias">Anti-alias text</label>
+          <p class="muted" id="longest" style="margin:4px 0 10px"></p>
+        </fieldset>
+      </div>
+      <fieldset style="margin-top:14px">
+        <legend>Phrases: one per line, "Category | text with {name}"</legend>
+        <textarea name="phrases" rows="8"></textarea>
+      </fieldset>
+      <div class="links">
+        <div><label>Public booking address (for the QR code)</label><input name="public_url" placeholder="https://lights.example.com/"></div>
+        <div><label>Notify URL (webhook for new bookings)</label><input name="notify_url" placeholder="https://…/api/webhook/…"></div>
+        <div><label>Admin address in notifications</label><input name="admin_url" placeholder="http://homeassistant.local:8900/"></div>
+      </div>
+    </form>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const api = (p, body) => fetch('api/' + p, body === undefined ? {cache: 'no-store'} : {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).then(r => r.json());
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  let settings = {};
+
+  const fmtDay = d => new Date(d + 'T12:00').toLocaleDateString(undefined, {weekday: 'short', month: 'short', day: 'numeric'});
+  const fmtTime = t => { const [h, m] = t.split(':').map(Number); return ((h + 11) % 12 + 1) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM'); };
+
+  async function loadBookings() {
+    const list = await api('bookings' + ($('past').checked ? '?past=1' : ''));
+    $('pend').textContent = list.filter(b => b.status === 'pending').length + ' waiting';
+    if (!list.length) { $('rows').innerHTML = '<tr><td colspan="4" class="empty">No bookings yet.</td></tr>'; return; }
+    let day = '', html = '';
+    for (const b of list) {
+      const [d, t] = b.slot.split(' ');
+      if (d !== day) { day = d; html += `<tr><td colspan="4" class="day">${esc(fmtDay(d))}</td></tr>`; }
+      const acts = [];
+      if (b.status !== 'approved') acts.push(`<button class="ok" data-a="approve" data-id="${b.id}">Approve</button>`);
+      if (b.status === 'pending') acts.push(`<button class="no" data-a="deny" data-id="${b.id}">Deny</button>`);
+      if (b.status === 'approved') acts.push(`<button class="no" data-a="cancel" data-id="${b.id}">Cancel</button>`);
+      acts.push(`<button data-a="delete" data-id="${b.id}" title="Delete">✕</button>`);
+      html += `<tr><td><b>${esc(b.name)}</b>${b.category ? ` <span class="cat">${esc(b.category)}</span>` : ''}${b.shown ? ` <span class="muted">shown ${b.shown}×</span>` : ''}<span class="m">${esc(b.message)}</span></td><td>${esc(fmtTime(t))}</td><td><span class="st ${esc(b.status)}">${esc(b.status)}</span></td><td><div class="acts">${acts.join('')}</div></td></tr>`;
+    }
+    $('rows').innerHTML = html;
+  }
+
+  async function loadStatus() {
+    try {
+      const s = await api('status');
+      const bits = [];
+      if (s.now_showing) bits.push('Showing: ' + s.now_showing);
+      else if (s.last_shown) bits.push('Last shown: ' + s.last_shown.text + ' at ' + new Date(s.last_shown.at).toLocaleTimeString());
+      if (s.last_error) bits.push('Last error: ' + s.last_error);
+      if (s.longest_seconds) $('longest').textContent = 'Longest possible message: about ' + s.longest_seconds + ' s at these settings. Keep it under the slot length and the slot lead time.';
+      $('status').textContent = bits.join(' · ') || 'Running. Nothing shown yet.';
+    } catch { $('status').textContent = 'Cannot reach the greetings service.'; }
+  }
+
+  async function fillOptions(sel, url, pick, cur) {
+    try {
+      const names = await api(url);
+      if (!Array.isArray(names)) throw 0;
+      sel.innerHTML = names.map(n => `<option>${esc(n)}</option>`).join('');
+      if (cur && !names.includes(cur)) sel.insertAdjacentHTML('afterbegin', `<option>${esc(cur)}</option>`);
+    } catch { sel.innerHTML = `<option>${esc(cur)}</option>`; }
+    sel.value = cur;
+  }
+
+  function drawQR() {
+    const url = settings.public_url;
+    $('qr').innerHTML = ''; $('qrurl').textContent = url || '';
+    if (!url) { $('qr').textContent = 'Set the public booking address above.'; return; }
+    if (window.QRCode) new QRCode($('qr'), {text: url, width: 150, height: 150, correctLevel: QRCode.CorrectLevel.M});
+    else $('qr').textContent = 'QR library could not load (no internet on this browser?).';
+  }
+
+  async function loadSettings() {
+    settings = await api('settings');
+    const f = $('sf');
+    for (const el of f.elements) {
+      if (!el.name || !(el.name in settings)) continue;
+      if (el.type === 'checkbox') el.checked = !!settings[el.name];
+      else el.value = settings[el.name];
+    }
+    syncTiming();
+    loadSlots();
+    fillOptions(f.elements.model, 'models', null, settings.model);
+    fillOptions(f.elements.font, 'fonts', null, settings.font);
+    drawQR();
+    const lines = (settings.phrases || '').split('\n').filter(l => l.includes('|') && !l.trim().startsWith('#'));
+    $('tphrase').innerHTML = lines.map((l, i) => `<option value="${i}">${esc(l.split('|')[0].trim())}: ${esc(l.split('|').slice(1).join('|').trim())}</option>`).join('');
+  }
+
+  function syncTiming() {
+    const m = $('timing').value;
+    $('windows').style.display = m === 'between' ? '' : 'none';
+    $('slotlen').style.visibility = m === 'before_after' ? 'hidden' : '';
+  }
+  $('timing').addEventListener('change', syncTiming);
+
+  async function loadSlots() {
+    try {
+      const g = await api('slots');
+      const times = g.flatMap(x => x.slots.map(s => s.label.replace(/ – .*/, ''))).slice(0, 8);
+      const total = g.reduce((n, x) => n + x.slots.length, 0);
+      $('slotPreview').textContent = 'Visitors can pick: ' + times.join(', ') + (total > 8 ? '…' : '') + ' (' + total + ' a night). Save to update.';
+    } catch { $('slotPreview').textContent = ''; }
+  }
+
+  $('sf').addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = {};
+    for (const el of e.target.elements) if (el.name) data[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+    try { const r = await api('settings', data); if (r.ok === false) throw new Error(r.error); settings = r; $('smsg').textContent = 'Saved.'; loadSettings(); loadBookings(); loadStatus(); }
+    catch (x) { $('smsg').textContent = 'Save failed: ' + (x.message || ''); }
+    setTimeout(() => $('smsg').textContent = '', 3000);
+  });
+
+  $('rows').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-a]'); if (!b) return;
+    if (b.dataset.a === 'delete' && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Delete?'; return; }
+    await api(`bookings/${b.dataset.id}/${b.dataset.a}`, {}); loadBookings();
+  });
+
+  $('test').addEventListener('click', async () => {
+    const r = await api('test', {name: $('tname').value, gift: $('tgift').value, phrase: $('tphrase').value});
+    $('tmsg').textContent = r.ok ? 'Showing for about ' + r.seconds + ' s: “' + r.message + '”' : r.error;
+    setTimeout(() => $('tmsg').textContent = '', 15000);
+  });
+
+  $('add').addEventListener('click', async () => {
+    const v = $('adt').value; if (!v) { $('amsg').textContent = 'Pick a date and time.'; return; }
+    const [date, time] = v.split('T');
+    const r = await api('book', {name: $('aname').value, date, time: time.slice(0, 5)});
+    $('amsg').textContent = r.ok ? 'Added.' : r.error; if (r.ok) { $('aname').value = ''; loadBookings(); }
+    setTimeout(() => $('amsg').textContent = '', 4000);
+  });
+
+  $('past').addEventListener('change', loadBookings);
+  loadSettings(); loadBookings(); loadStatus();
+  setInterval(() => { loadBookings(); loadStatus(); }, 10000);
+}
+</script>
+</body>
+</html>

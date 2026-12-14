@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put your name in lights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1d2a;--card:#12293a;--ink:#f4f1ea;--dim:#a9bccb;--red:#e8343f;--gold:#ffcf5a;--green:#2fa36b;--line:#24465d;--field:#0a1924}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1d4460 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;overflow-x:clip}
+.snow{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 120px 80px,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 220px 160px,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 300px 40px,#fff9 50%,transparent 51%);background-size:340px 220px;animation:fall 18s linear infinite;opacity:.7}
+@keyframes fall{to{background-position:60px 220px,-40px 220px,30px 220px,-20px 220px}}
+@media(prefers-reduced-motion:reduce){.snow,.bulbs i{animation:none}}
+main{position:relative;max-width:540px;margin:0 auto;padding:26px 16px 48px}
+.bulbs{display:flex;justify-content:space-between;margin:0 6px 18px}
+.bulbs i{width:12px;height:18px;border-radius:50% 50% 45% 45%;display:block;box-shadow:0 0 12px currentColor;animation:tw 2.4s ease-in-out infinite}
+.bulbs i:nth-child(4n+1){color:var(--red);background:var(--red)}.bulbs i:nth-child(4n+2){color:var(--gold);background:var(--gold)}.bulbs i:nth-child(4n+3){color:var(--green);background:var(--green)}.bulbs i:nth-child(4n){color:#5ab8ff;background:#5ab8ff}
+.bulbs i:nth-child(odd){animation-delay:1.2s}
+@keyframes tw{50%{opacity:.45;box-shadow:none}}
+h1{font-family:"Mountains of Christmas",Georgia,serif;font-size:44px;line-height:1.05;margin:0 0 6px;text-align:center;color:var(--gold);text-shadow:0 2px 0 #0006}
+.sub{margin:0 0 20px;text-align:center;color:var(--dim)}
+.show{font-weight:800;color:var(--ink)}
+.marquee{height:74px;border-radius:14px;background:#05070a;border:3px solid #3a2416;box-shadow:inset 0 0 0 3px #5a3a22,0 10px 30px #0008;overflow:hidden;display:flex;align-items:center;margin-bottom:6px;background-image:radial-gradient(#ffffff0d 1.4px,transparent 1.6px);background-size:8px 8px}
+.marquee{padding:8px 10px;background-image:none}
+.marquee canvas{display:block;width:100%;height:100%}
+.full{font-size:14px;color:var(--dim);margin:6px 0 20px;text-align:center;line-height:1.45}
+@keyframes scroll{to{transform:translateX(-100%)}}
+.cap{font-size:13px;color:var(--dim);text-align:center;margin:0 0 20px}
+form,.done{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend,label{display:block;font-weight:800;margin:0 0 8px;padding:0}
+.hint{font-weight:400;color:var(--dim);font-size:14px}
+input,select{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--field);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 22px) 22px,calc(100% - 16px) 22px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+optgroup{color:#111}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.field{margin:0 0 20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0 0 20px}
+@media(min-width:640px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.cats button{flex:none;min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--line);background:var(--field);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b1405}
+.phr{display:grid;gap:8px}
+.phr label{display:flex;gap:12px;align-items:flex-start;font-weight:700;margin:0;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--field);cursor:pointer;line-height:1.35}
+.phr input{appearance:auto;width:20px;height:20px;min-height:0;margin:1px 0 0;flex:none;accent-color:var(--red)}
+.phr label:has(input:checked){border-color:var(--gold)}
+
+.pre{font-size:15px;color:var(--dim);margin:6px 0 0}
+button.go{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--red);color:#fff;font:800 19px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 #8f1c24}
+button.go:active{transform:translateY(2px);box-shadow:0 2px 0 #8f1c24}
+button.go:disabled{opacity:.6;cursor:wait}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.err{background:#3a1218;border:1px solid #7a2630;color:#ffd6d9;border-radius:12px;padding:10px 14px;margin:0 0 16px;display:none}
+.done{display:none;text-align:center}
+.done h2{font-family:"Mountains of Christmas",Georgia,serif;font-size:36px;margin:0 0 8px;color:var(--gold)}
+.done p{margin:0 0 12px}
+.when{font-size:21px;font-weight:800}
+.ghost{width:100%;min-height:52px;border-radius:14px;background:transparent;border:2px solid var(--line);color:var(--ink);font:800 17px Nunito,sans-serif;cursor:pointer;margin-top:8px}
+.closed{text-align:center;color:var(--dim)}
+footer{margin-top:22px;text-align:center;color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<main>
+  <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h1>Put your name in lights!</h1>
+  <p class="sub">Book a time and we'll put a message on <span class="dn">the display</span> at <span class="show" id="show">our light show</span>.</p>
+
+  <div class="marquee"><canvas id="led" aria-hidden="true"></canvas></div>
+  <p class="full"><b style="color:var(--ink)">How it will look on <span class="dn">the display</span></b><br><span id="preview">Merry Christmas Johnny!</span></p>
+
+  <form id="f" novalidate>
+    <div class="err" id="err" role="alert"></div>
+
+    <div class="field">
+      <label for="name">Who's watching? <span class="hint">First name</span></label>
+      <input id="name" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="16" placeholder="Johnny">
+    </div>
+
+    <fieldset>
+      <legend>Pick a message</legend>
+      <div class="cats" id="cats" role="group" aria-label="Message style"></div>
+      <div class="phr" id="phr"></div>
+    </fieldset>
+
+    <div class="field" id="giftWrap">
+      <label for="gift">What do they want for Christmas? <span class="hint" id="giftHint">Gift idea</span></label>
+      <div id="giftBox">
+        <input id="gift" autocomplete="off" maxlength="30" placeholder="a toy truck">
+        <p class="pre" id="giftPre"></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div><label for="date">Night</label><select id="date"></select></div>
+      <div><label for="time">Time</label><select id="time"></select></div>
+    </div>
+
+    <button class="go" id="go" type="submit">Book my message</button>
+  </form>
+
+  <div class="done" id="done" role="status">
+    <h2 id="doneTitle">You're booked!</h2>
+    <p class="when" id="doneWhen"></p>
+    <p id="doneMsg"></p>
+    <p class="hint" id="doneNote"></p>
+    <button class="ghost" id="again" type="button">Book another message</button>
+  </div>
+  <p class="closed" id="closed" hidden>Bookings are closed right now. Enjoy the show!</p>
+  <footer>Shows start every half hour. Messages play just before and right after each show, at the time you pick, and take about two minutes. Be parked and watching a minute early!</footer>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const f = $('f'), err = $('err');
+  let info = null, cat = null, phrase = null;
+  const dn = () => (info && info.display_name) || 'the display';
+
+  // LED preview: draws the message as lights, 10 rows tall like a typical sign, in the configured style.
+  const led = (() => {
+    const cv = $('led'), ctx = cv.getContext('2d');
+    let cols = [], text = null, off = 0, last = 0, w = 0, h = 0, pitch = 7;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const family = f => {
+      f = (f || '').toLowerCase();
+      if (f.includes('narrow')) return '"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif';
+      if (f.includes('mono')) return '"Courier New",monospace';
+      if (/serif|roman|bookman|c059|p052|century|palatino/.test(f) && !f.includes('sans')) return 'Georgia,"Times New Roman",serif';
+      if (f.includes('gothic')) return '"Century Gothic","Avant Garde",Futura,Arial,sans-serif';
+      return 'Arial,Helvetica,sans-serif';
+    };
+    let real = null;  // FPP's own font file, when the show box can send it
+    const loadReal = async () => {
+      if (real !== null || !window.FontFace) return;
+      real = false;
+      try {
+        const ff = new FontFace('FPPFont', 'url(api/font?f=' + encodeURIComponent((info && info.font) || '') + ')');
+        await ff.load(); document.fonts.add(ff); real = true;
+        if (text !== null) { const t = text; text = null; api.set(t); }
+      } catch (e) { real = false; }
+    };
+    const build = m => {
+      const size = Math.max(6, (info && info.font_size) || 12);
+      const font = real ? size + 'px FPPFont' : 'bold ' + size + 'px ' + family(info && info.font);
+      // Draw 4x larger, then light a dot when its square is at least ~40% covered (close to how FPP draws un-smoothed text).
+      const S = 4, t = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
+      const bigFont = font.replace(/(\d+(?:\.\d+)?)px/, (_, n) => (n * S) + 'px');
+      t.font = bigFont;
+      const tw = Math.ceil(t.measureText(m).width / S) + 4;
+      t.canvas.width = tw * S; t.canvas.height = 10 * S;
+      t.font = bigFont; t.textBaseline = 'middle'; t.fillStyle = '#fff';
+      t.fillText(m, S, 5.5 * S);
+      const d = t.getImageData(0, 0, tw * S, 10 * S).data, W = tw * S;
+      const out = [];
+      for (let x = 0; x < tw; x++) {
+        const c = [];
+        for (let y = 0; y < 10; y++) {
+          let sum = 0;
+          for (let yy = 0; yy < S; yy++) for (let xx = 0; xx < S; xx++) sum += d[((y * S + yy) * W + x * S + xx) * 4 + 3];
+          c.push(sum / (S * S * 255) > 0.4);
+        }
+        out.push(c);
+      }
+      return out;
+    };
+    const size = () => {
+      const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+      w = Math.round(r.width * dpr); h = Math.round(r.height * dpr);
+      cv.width = w; cv.height = h; pitch = h / 10;
+    };
+    const draw = () => {
+      if (!w) size();
+      ctx.clearRect(0, 0, w, h);
+      const n = Math.floor(w / pitch), lit = (info && info.color) || '#ffffff';
+      const gap = Array.from({length: n}, () => new Array(10).fill(false));
+      const all = cols.length ? gap.concat(cols) : gap;
+      const o = Math.floor(off) % all.length, rad = pitch * 0.36;
+      for (let c = 0; c < n; c++) {
+        const col = all[(o + c) % all.length];
+        for (let r = 0; r < 10; r++) {
+          ctx.beginPath(); ctx.arc((c + 0.5) * pitch, (r + 0.5) * pitch, col[r] ? rad * 1.12 : rad * 0.7, 0, 6.2832);
+          ctx.fillStyle = col[r] ? lit : '#1b232b'; ctx.fill();
+        }
+      }
+    };
+    const tick = ts => {
+      if (last) off += (ts - last) / 1000 * 34;  // lights per second (quicker than the real scroll, so the preview loops fast)
+      last = ts; draw(); requestAnimationFrame(tick);
+    };
+    addEventListener('resize', () => { size(); draw(); });
+    const api = {
+      set(m) { loadReal(); if (m === text) return; text = m; cols = build(m); off = still ? Math.floor(w / pitch) : 0; if (!last && !still) requestAnimationFrame(tick); else draw(); }
+    };
+    return api;
+  })();
+
+  const showErr = m => { err.textContent = m; err.style.display = m ? 'block' : 'none'; if (m) err.scrollIntoView({block: 'center', behavior: 'smooth'}); };
+  const opt = (v, t, dis) => { const o = document.createElement('option'); o.value = v; o.textContent = t; o.disabled = !!dis; return o; };
+  const nameVal = () => $('name').value.trim() || 'Johnny';
+
+  const giftText = () => {
+    if (!info || !info.allow_gift) return '';
+    let g = $('gift').value.trim().replace(/^["“”]+|["“”]+$/g, '');
+    if (!g) return '';
+    const low = g.toLowerCase();
+    if (!/^(a|an|the|some|my|more|lots|another|any|every|something|anything|\d+)\b/.test(low) && !low.endsWith('s'))
+      g = (/^[aeiou]/.test(low) || low.startsWith('xbox') ? 'an ' : 'a ') + g;
+    return g;
+  };
+
+  const message = () => {
+    if (!info) return '';
+    const p = info.phrases.find(x => x.id === phrase) || info.phrases[0];
+    const parts = [info.prefix, p ? p.text.split('{name}').join(nameVal()) : ''];
+    const g = giftText();
+    if (g) parts.push(info.gift_template.split('{gift}').join(g));
+    if (info.closing) parts.push(info.closing);
+    const m = parts.filter(Boolean).join(' ');
+    return info.all_caps ? m.toUpperCase() : m;
+  };
+
+  const preview = () => {
+    const m = message();
+    const el = $('preview');
+    el.textContent = m;
+    led.set(m);
+    if (info && info.allow_gift) $('giftPre').textContent = '“' + info.gift_template.split('{gift}').join(giftText() || 'a toy truck') + '”';
+  };
+
+  const drawPhrases = () => {
+    const list = info.phrases.filter(p => p.category === cat);
+    $('phr').replaceChildren(...list.map(p => {
+      const l = document.createElement('label');
+      const r = document.createElement('input');
+      r.type = 'radio'; r.name = 'phrase'; r.value = p.id; r.checked = p.id === phrase;
+      r.addEventListener('change', () => { phrase = p.id; preview(); });
+      l.append(r, document.createTextNode(p.text.split('{name}').join(nameVal())));
+      return l;
+    }));
+    if (!list.some(p => p.id === phrase) && list.length) { phrase = list[0].id; $('phr').querySelector('input').checked = true; }
+    preview();
+  };
+
+  const drawCats = () => {
+    const cats = [...new Set(info.phrases.map(p => p.category))];
+    if (!cat || !cats.includes(cat)) cat = cats[0];
+    $('cats').replaceChildren(...cats.map(c => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = c; b.setAttribute('aria-pressed', c === cat);
+      b.addEventListener('click', () => { cat = c; drawCats(); });
+      return b;
+    }));
+    drawPhrases();
+  };
+
+  const fillTimes = shows => {
+    const sel = $('time'); const keep = sel.value; sel.replaceChildren();
+    let first = null, keepOk = false;
+    for (const s of shows) {
+      const g = document.createElement('optgroup'); g.label = s.show;
+      for (const x of s.slots) {
+        g.append(opt(x.time, x.label + (x.open ? '' : x.passed ? ' (passed)' : ' (full)'), !x.open));
+        if (x.open && !first) first = x.time;
+        if (x.open && x.time === keep) keepOk = true;
+      }
+      if ([...g.children].some(o => !o.disabled)) sel.append(g);
+    }
+    if (!first) sel.append(opt('', 'No times left this night', true));
+    sel.value = keepOk ? keep : (first || '');
+  };
+
+  const load = async date => {
+    const r = await fetch('api/info' + (date ? '?date=' + encodeURIComponent(date) : ''), {cache: 'no-store'});
+    info = await r.json();
+    $('show').textContent = info.title || 'our light show';
+    document.querySelectorAll('.dn').forEach(e => e.textContent = dn());
+    document.title = 'Put your name in lights – ' + (info.title || '');
+    $('name').maxLength = info.max_name_length || 16;
+    $('gift').maxLength = info.max_gift_length || 30;
+    $('giftWrap').hidden = !info.allow_gift;
+
+    $('giftHint').textContent = info.require_gift ? 'Gift idea' : 'Gift idea (optional)';
+    if (!info.accepting || !info.nights.length) { f.hidden = true; $('closed').hidden = false; return; }
+    const ds = $('date');
+    if (!ds.options.length) for (const n of info.nights) ds.append(opt(n.date, n.label));
+    ds.value = info.date;
+    fillTimes(info.shows);
+    if (!$('cats').children.length) drawCats(); else preview();
+  };
+
+  $('name').addEventListener('input', () => { showErr(''); drawPhrases(); });
+  $('gift').addEventListener('input', () => { showErr(''); preview(); });
+  $('date').addEventListener('change', e => load(e.target.value).catch(() => showErr('Could not load times. Please try again.')));
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    showErr('');
+    const name = $('name').value.trim();
+    if (!name) { showErr('Please type a name.'); $('name').focus(); return; }
+    if (phrase === null) { showErr('Please pick a message.'); return; }
+    if (info.allow_gift && info.require_gift && !$('gift').value.trim()) { showErr('Please add a gift idea.'); $('gift').focus(); return; }
+    if (!$('time').value) { showErr('Please pick a time.'); return; }
+    const btn = $('go'); btn.disabled = true; btn.textContent = 'Booking…';
+    try {
+      const r = await fetch('api/book', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({name, phrase, gift: $('gift').value.trim(), date: $('date').value, time: $('time').value})});
+      const d = await r.json();
+      if (!d.ok) { showErr(d.error || 'Something went wrong.'); if (r.status === 409) load($('date').value); return; }
+      $('doneTitle').textContent = d.status === 'pending' ? 'Request sent!' : "You're booked!";
+      $('doneWhen').textContent = d.when;
+      $('doneMsg').textContent = '“' + d.message + '”';
+      $('doneNote').textContent = d.status === 'pending'
+        ? 'Every message gets a quick check before it goes up. Be parked and watching ' + dn() + ' a minute early!'
+        : 'Be parked and watching ' + dn() + ' a minute early!';
+      f.style.display = 'none'; $('done').style.display = 'block'; scrollTo({top: 0, behavior: 'smooth'});
+    } catch (x) {
+      showErr('Could not reach the light show. Please try again.');
+    } finally { btn.disabled = false; btn.textContent = 'Book my message'; }
+  });
+
+  $('again').addEventListener('click', () => {
+    $('done').style.display = 'none'; f.style.display = 'block'; $('name').value = ''; $('gift').value = '';
+    load($('date').value); drawPhrases(); $('name').focus();
+  });
+
+  load().catch(() => showErr('Could not load times. Please try again.'));
+}
+</script>
+</body>
+</html>
